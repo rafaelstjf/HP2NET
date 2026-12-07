@@ -133,7 +133,7 @@ def setup_phylip_data(basedir: dict, config: BioConfig,
                 AlignIO.convert(
                     f, "nexus",
                     os.path.join(input_phylip_dir, f'{out_name}.phy'),
-                    "phylip-sequential",
+                    "phylip-relaxed",
                     molecule_type="DNA"
                 )
 
@@ -153,7 +153,7 @@ def setup_phylip_data(basedir: dict, config: BioConfig,
                 AlignIO.convert(
                     f, "fasta",
                     os.path.join(input_phylip_dir, f'{out_name}.phy'),
-                    "phylip-sequential",
+                    "phylip-relaxed",
                     molecule_type="DNA"
                 )
 
@@ -171,14 +171,14 @@ def setup_phylip_data(basedir: dict, config: BioConfig,
 
             if input_format == 2:
                 AlignIO.convert(
-                    f, "phylip-sequential",
+                    f, "phylip-relaxed",
                     os.path.join(input_nexus_dir, f'{out_name}.nex'),
                     "nexus",
                     molecule_type="DNA"
                 )
 
                 AlignIO.convert(
-                    f, "phylip-sequential",
+                    f, "phylip-relaxed",
                     os.path.join(input_fasta_dir, f'{out_name}.fasta'),
                     "fasta",
                     molecule_type="DNA"
@@ -229,7 +229,7 @@ def raxml(basedir: dict,
     raxml_dir = os.path.join(basedir['dir'], config.raxml_dir)
 
     p = x = config.seed
-    if num_threads > 1:
+    if int(num_threads) > 1:
         params = f"-T {num_threads} -p {p} -x {x} -f a -m {config.raxml_model} -N {config.bootstrap}"
     else:
         params = f"-p {p} -x {x} -f a -m {config.raxml_model} -N {config.bootstrap}"
