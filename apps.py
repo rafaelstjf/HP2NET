@@ -229,7 +229,7 @@ def raxml(basedir: dict,
     raxml_dir = os.path.join(basedir['dir'], config.raxml_dir)
 
     p = x = config.seed
-    if num_threads > 1:
+    if int(num_threads) > 1:
         params = f"-T {num_threads} -p {p} -x {x} -f a -m {config.raxml_model} -N {config.bootstrap}"
     else:
         params = f"-p {p} -x {x} -f a -m {config.raxml_model} -N {config.bootstrap}"
